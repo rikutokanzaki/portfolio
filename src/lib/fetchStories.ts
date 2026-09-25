@@ -1,7 +1,7 @@
 import type { StoryItemData } from "@/types/story";
 
 export const fetchStories = async (): Promise<StoryItemData[]> => {
-  const apiEndpoint = "/api";
+  const apiBaseUrl = "/api";
 
   const fallbackDataList: StoryItemData[] = [
     {
@@ -11,12 +11,12 @@ export const fetchStories = async (): Promise<StoryItemData[]> => {
     },
   ];
 
-  if (!apiEndpoint) {
+  if (!apiBaseUrl) {
     return fallbackDataList;
   }
 
   try {
-    const response = await fetch(`${apiEndpoint}/stories`, {
+    const response = await fetch(`${apiBaseUrl}/stories`, {
       method: "GET",
     });
 

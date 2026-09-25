@@ -17,9 +17,9 @@ export const sanitizeMessageForHtml = (text: string) => {
 export const sendMessage = async (
   { url = "", name, email, message }: MessageData,
 ): Promise<SendMessageResponse> => {
-  const apiEndpoint = url || process.env.NEXT_PUBLIC_API_ENDPOINT || "";
+  const apiBaseUrl = url || process.env.NEXT_PUBLIC_API_ENDPOINT || "";
 
-  if (!apiEndpoint) {
+  if (!apiBaseUrl) {
     throw new Error("NEXT_PUBLIC_API_ENDPOINT is not configured");
   }
 
@@ -29,7 +29,7 @@ export const sendMessage = async (
     message: sanitizeMessageForHtml(message),
   };
 
-  const response = await fetch(`${apiEndpoint}/contact`, {
+  const response = await fetch(`${apiBaseUrl}/contact`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

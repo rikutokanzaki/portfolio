@@ -1,6 +1,6 @@
 import type { WorkItemData } from "@/types/work";
 
-const resolveApiEndpoint = () => {
+const resolveapiBaseUrl = () => {
   const endpoint = process.env.API_ENDPOINT
     || process.env.NEXT_PUBLIC_API_ENDPOINT
     || (process.env.NODE_ENV === "development" ? "http://localhost:5000" : "");
@@ -9,7 +9,7 @@ const resolveApiEndpoint = () => {
 };
 
 export const fetchWorks = async (): Promise<WorkItemData[]> => {
-  const apiEndpoint = resolveApiEndpoint();
+  const apiBaseUrl = resolveapiBaseUrl();
 
   const fallbackDataList: WorkItemData[] = [
     {
@@ -31,12 +31,12 @@ export const fetchWorks = async (): Promise<WorkItemData[]> => {
     },
   ];
 
-  if (!apiEndpoint) {
+  if (!apiBaseUrl) {
     return fallbackDataList;
   }
 
   try {
-    const response = await fetch(`${apiEndpoint}/works`, {
+    const response = await fetch(`${apiBaseUrl}/works`, {
       method: "GET",
     });
 
