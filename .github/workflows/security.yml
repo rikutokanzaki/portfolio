@@ -34,7 +34,6 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version-file: "client/.node-version"
           cache: npm
           cache-dependency-path: client/package-lock.json
 
