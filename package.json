@@ -24,6 +24,6 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-tailwindcss": "^4.4.0",
     "tailwindcss": "^4.3.2",
-    "typescript": "^5"
+    "typescript": "^7"
   }
 }
