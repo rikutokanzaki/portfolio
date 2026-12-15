@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { PageTitle } from "@/components/layouts/PageTitle";
 import { Profile } from "@/components/layouts/Profile";
 import { Story } from "@/components/layouts/Story";
@@ -20,7 +21,18 @@ export default function About() {
             description="I build software with a security-first mindset, and I like interfaces that feel purposeful instead of generic. This portfolio keeps the terminal motif while making the experience calmer, cleaner, and easier to explore."
           />
 
-          <Story />
+          <Suspense
+            fallback={
+              <div
+                className="glass-panel flex min-h-48 items-center justify-center rounded-[1.75rem] p-5"
+                role="status"
+              >
+                Loading story...
+              </div>
+            }
+          >
+            <Story />
+          </Suspense>
         </div>
       </main>
     </div>
